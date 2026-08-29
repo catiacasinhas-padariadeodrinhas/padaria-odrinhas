@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Padaria de Odrinhas - Encomendas</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+<button class="botaoAdmin" onclick="abrirAdmin()">
+    🔒 Administração
+</button>
+
+<header>
+
+    <h1>🥖 Padaria de Odrinhas</h1>
+
+    <p>Gestão de encomendas</p>
+
+</header>
+
+
+
+<!-- ================================= -->
+<!-- MENU PRINCIPAL -->
+<!-- ================================= -->
+
+<main id="paginaInicial">
+
+    <h2>Menu principal</h2>
+
+
+    <button onclick="mostrarPagina('novaEncomenda')">
+
+        ➕ Nova encomenda
+
+    </button>
+
+
+    <button onclick="mostrarPagina('encomendas')">
+
+        📋 Encomendas
+
+    </button>
+
+
+    <button onclick="mostrarPagina('produtos')">
+
+        🥐 Produtos
+
+    </button>
+
+</main>
+
+
+
+<!-- ================================= -->
+<!-- NOVA ENCOMENDA -->
+<!-- ================================= -->
+
+<main id="novaEncomenda" class="pagina escondida">
+
+
+    <button class="voltar"
+            onclick="mostrarPagina('paginaInicial')">
+
+        ← Voltar
+
+    </button>
+
+
+    <h2>➕ Nova encomenda</h2>
+
+
+
+    <!-- TIPO DE ENCOMENDA -->
+
+    <label>
+        Tipo de encomenda
+    </label>
+
+
+    <div class="tipoEncomenda">
+
+        <button
+            type="button"
+            id="tipoCliente"
+            class="tipoSelecionado"
+            onclick="selecionarTipo('cliente')">
+
+            👤 Cliente
+
+        </button>
+
+
+        <button
+            type="button"
+            id="tipoRestauracao"
+            onclick="selecionarTipo('restauracao')">
+
+            🍽️ Restauração
+
+        </button>
+
+    </div>
+
+
+
+    <!-- NOME -->
+
+    <label>
+        Nome
+    </label>
+
+    <input
+        type="text"
+        id="nomeCliente"
+        placeholder="Nome do cliente ou restaurante"
+    >
+
+
+
+    <!-- CONTACTO -->
+
+    <label>
+        Contacto <span>(opcional)</span>
+    </label>
+
+    <input
+        type="tel"
+        id="contactoCliente"
+        placeholder="Telefone"
+    >
+
+
+
+    <!-- HORA -->
+
+    <label>
+        Hora de levantamento
+    </label>
+
+    <input
+        type="time"
+        id="horaLevantamento"
+    >
+
+
+
+    <!-- PEDIDO -->
+
+    <h3>Pedido</h3>
+
+
+
+    <!-- PÃO -->
+
+    <div class="categoria">
+
+
+        <button
+            class="categoriaBotao"
+            onclick="abrirCategoria('pao')">
+
+            🍞 Pão
+
+            <span>▼</span>
+
+        </button>
+
+
+        <div
+            id="pao"
+            class="produtosCategoria escondida">
+
+
+            <div class="itemPedido">
+
+                <span>
+                    Pão tradicional
+                </span>
+
+                <input
+                    type="number"
+                    min="0"
+                    value="0"
+                    data-produto="Pão tradicional"
+                    data-preco="0.50"
+                >
+
+            </div>
+
+
+
+            <div class="itemPedido">
+
+                <span>
+                    Pão integral
+                </span>
+
+                <input
+                    type="number"
+                    min="0"
+                    value="0"
+                    data-produto="Pão integral"
+                    data-preco="0.80"
+                >
+
+            </div>
+
+
+
+            <div class="itemPedido">
+
+                <span>
+                    Pão de mistura
+                </span>
+
+                <input
+                    type="number"
+                    min="0"
+                    value="0"
+                    data-produto="Pão de mistura"
+                    data-preco="0.70"
+                >
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- BOLOS -->
+
+    <div class="categoria">
+
+
+        <button
+            class="categoriaBotao"
+            onclick="abrirCategoria('bolos')">
+
+            🍰 Bolos
+
+            <span>▼</span>
+
+        </button>
+
+
+        <div
+            id="bolos"
+            class="produtosCategoria escondida">
+
+
+            <div class="itemPedido">
+
+                <span>
+                    Bolo de chocolate
+                </span>
+
+                <input
+                    type="number"
+                    min="0"
+                    value="0"
+                    data-produto="Bolo de chocolate"
+                    data-preco="12.00"
+                >
+
+            </div>
+
+
+
+            <div class="itemPedido">
+
+                <span>
+                    Bolo de laranja
+                </span>
+
+                <input
+                    type="number"
+                    min="0"
+                    value="0"
+                    data-produto="Bolo de laranja"
+                    data-preco="12.00"
+                >
+
+            </div>
+
+
+
+            <div class="itemPedido">
+
+                <span>
+                    Bolo de aniversário
+                </span>
+
+                <input
+                    type="number"
+                    min="0"
+                    value="0"
+                    data-produto="Bolo de aniversário"
+                    data-preco="15.00"
+                >
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- OBSERVAÇÕES -->
+
+    <label>
+        Observações
+    </label>
+
+
+    <textarea
+        id="observacoes"
+        placeholder="Alguma informação adicional..."
+    ></textarea>
+
+
+
+    <!-- TOTAL -->
+
+    <div class="total">
+
+        Total: €
+
+        <span id="total">
+            0,00
+        </span>
+
+    </div>
+
+
+
+    <button
+        onclick="guardarEncomenda()">
+
+        ✅ Registar encomenda
+
+    </button>
+
+
+</main>
+
+
+
+<!-- ================================= -->
+<!-- ENCOMENDAS -->
+<!-- ================================= -->
+
+<main
+    id="encomendas"
+    class="pagina escondida">
+
+
+    <button
+        class="voltar"
+        onclick="mostrarPagina('paginaInicial')">
+
+        ← Voltar
+
+    </button>
+
+
+    <h2>📋 Encomendas</h2>
+
+
+
+    <!-- MENU DAS ENCOMENDAS -->
+
+    <div class="menuEncomendas">
+
+
+        <button
+            onclick="mostrarSubPagina('clientes')">
+
+            👤 Encomendas Clientes
+
+        </button>
+
+
+        <button
+            onclick="mostrarSubPagina('restauracao')">
+
+            🍽️ Encomendas Restauração
+
+        </button>
+
+
+        <button
+            onclick="mostrarSubPagina('producao')">
+
+            📦 Produção
+
+        </button>
+
+
+    </div>
+
+
+
+    <!-- =============================== -->
+    <!-- CLIENTES -->
+    <!-- =============================== -->
+
+    <section
+        id="clientes"
+        class="subPagina escondida">
+
+
+        <button
+            class="voltarSub"
+            onclick="voltarMenuEncomendas()">
+
+            ← Encomendas
+
+        </button>
+
+
+        <h3>👤 Encomendas Clientes</h3>
+
+
+
+        <div class="abas">
+
+
+            <button
+                class="abaAtiva"
+                onclick="mostrarEstado('clientes','porFazer')">
+
+                🟠 Por fazer
+
+            </button>
+
+
+            <button
+                onclick="mostrarEstado('clientes','feitas')">
+
+                🟢 Feitas
+
+            </button>
+
+
+        </div>
+
+
+
+        <div
+            id="clientesPorFazer"
+            class="estadoEncomendas">
+
+        </div>
+
+
+
+        <div
+            id="clientesFeitas"
+            class="estadoEncomendas escondida">
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =============================== -->
+    <!-- RESTAURAÇÃO -->
+    <!-- =============================== -->
+
+    <section
+        id="restauracao"
+        class="subPagina escondida">
+
+
+        <button
+            class="voltarSub"
+            onclick="voltarMenuEncomendas()">
+
+            ← Encomendas
+
+        </button>
+
+
+        <h3>🍽️ Encomendas Restauração</h3>
+
+
+
+        <div class="abas">
+
+
+            <button
+                class="abaAtiva"
+                onclick="mostrarEstado('restauracao','porFazer')">
+
+                🟠 Por fazer
+
+            </button>
+
+
+            <button
+                onclick="mostrarEstado('restauracao','feitas')">
+
+                🟢 Feitas
+
+            </button>
+
+
+        </div>
+
+
+
+        <div
+            id="restauracaoPorFazer"
+            class="estadoEncomendas">
+
+        </div>
+
+
+
+        <div
+            id="restauracaoFeitas"
+            class="estadoEncomendas escondida">
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =============================== -->
+    <!-- PRODUÇÃO -->
+    <!-- =============================== -->
+
+    <section
+        id="producao"
+        class="subPagina escondida">
+
+
+        <button
+            class="voltarSub"
+            onclick="voltarMenuEncomendas()">
+
+            ← Encomendas
+
+        </button>
+
+
+        <h3>📦 Produção</h3>
+
+
+
+        <div class="abas">
+
+
+            <button
+                class="abaAtiva"
+                onclick="mostrarEstadoProducao('porFazer')">
+
+                🟠 Por fazer
+
+            </button>
+
+
+            <button
+                onclick="mostrarEstadoProducao('feitas')">
+
+                🟢 Feito
+
+            </button>
+
+
+        </div>
+
+
+
+        <div
+            id="producaoPorFazer"
+            class="estadoProducao">
+
+        </div>
+
+
+
+        <div
+            id="producaoFeitas"
+            class="estadoProducao escondida">
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+
+<!-- ================================= -->
+<!-- PRODUTOS -->
+<!-- ================================= -->
+
+<main
+    id="produtos"
+    class="pagina escondida">
+
+
+    <button
+        class="voltar"
+        onclick="mostrarPagina('paginaInicial')">
+
+        ← Voltar
+
+    </button>
+
+
+    <h2>🥐 Produtos</h2>
+
+
+
+    <section>
+
+        <h3>🍞 Pão</h3>
+
+
+        <div class="produto">
+
+            <strong>Pão tradicional</strong>
+
+            <span>€0,50</span>
+
+        </div>
+
+
+        <div class="produto">
+
+            <strong>Pão integral</strong>
+
+            <span>€0,80</span>
+
+        </div>
+
+
+        <div class="produto">
+
+            <strong>Pão de mistura</strong>
+
+            <span>€0,70</span>
+
+        </div>
+
+    </section>
+
+
+
+    <section>
+
+        <h3>🍰 Bolos</h3>
+
+
+        <div class="produto">
+
+            <strong>Bolo de chocolate</strong>
+
+            <span>€12,00</span>
+
+        </div>
+
+
+        <div class="produto">
+
+            <strong>Bolo de laranja</strong>
+
+            <span>€12,00</span>
+
+        </div>
+
+
+        <div class="produto">
+
+            <strong>Bolo de aniversário</strong>
+
+            <span>€15,00</span>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+<!-- ÁREA DE ADMINISTRAÇÃO -->
+
+<main id="administracao" class="escondida">
+
+    <h2>🔒 Administração</h2>
+
+    <div id="areaAdminBloqueada">
+
+        <h3>Introduzir PIN</h3>
+
+        <input
+            type="password"
+            id="pinAdmin"
+            placeholder="PIN"
+            inputmode="numeric"
+        >
+
+        <button onclick="entrarAdmin()">
+            Entrar
+        </button>
+
+        <p id="erroPin"></p>
+
+    </div>
+
+
+    <div id="areaAdmin" class="escondida">
+
+        <h3>📊 Resumo</h3>
+
+        <p>
+            💰 Faturação:
+            <strong id="faturacaoDia">
+                €0,00
+            </strong>
+        </p>
+
+        <p>
+            🥖 Pães feitos:
+            <strong id="paesDia">
+                0
+            </strong>
+        </p>
+
+        <p>
+            🥐 Bolos:
+            <strong id="BolosDia">
+                0
+            </strong>
+        </p>
+
+        <p>
+            📦 Encomendas concluídas:
+            <strong id="encomendasDia">
+                0
+            </strong>
+        </p>
+
+        <button onclick="sairAdmin()">
+            🔒 Sair
+        </button>
+
+    </div>
+
+</main>
+
+<script src="script.js"></script>
+
+
+</body>
+
+</html>

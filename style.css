@@ -1,0 +1,958 @@
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f1e8;
+    color: #333;
+}
+
+
+header {
+    text-align: center;
+    background: #8b5e3c;
+    color: white;
+    padding: 25px 20px;
+}
+
+
+header h1 {
+    margin: 0;
+    font-size: 36px;
+}
+
+
+header p {
+    font-size: 18px;
+    margin-bottom: 0;
+}
+
+
+main {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+
+button {
+    width: 100%;
+    padding: 20px;
+    margin-bottom: 15px;
+    font-size: 21px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    background: white;
+}
+
+
+button:active {
+    transform: scale(0.98);
+}
+
+
+.escondida {
+    display: none !important;
+}
+
+
+h2 {
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+
+h3 {
+    font-size: 24px;
+}
+
+
+/* ============================= */
+/* BOTÃO VOLTAR */
+/* ============================= */
+
+.voltar {
+    background: #6f4e37;
+    color: white;
+}
+
+
+.voltarSub {
+    background: #ddd;
+    padding: 14px;
+    font-size: 18px;
+}
+
+
+/* ============================= */
+/* FORMULÁRIO */
+/* ============================= */
+
+label {
+    display: block;
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+
+
+label span {
+    font-size: 16px;
+    font-weight: normal;
+}
+
+
+input,
+textarea {
+    width: 100%;
+    padding: 16px;
+    font-size: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background: white;
+}
+
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+
+/* ============================= */
+/* TIPO DE ENCOMENDA */
+/* ============================= */
+
+.tipoEncomenda {
+    display: flex;
+    gap: 10px;
+}
+
+
+.tipoEncomenda button {
+    flex: 1;
+    background: white;
+}
+
+
+.tipoEncomenda .tipoSelecionado {
+    background: #8b5e3c;
+    color: white;
+}
+
+
+/* ============================= */
+/* CATEGORIAS */
+/* ============================= */
+
+.categoria {
+    margin-top: 15px;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+
+.categoriaBotao {
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #8b5e3c;
+    color: white;
+}
+
+
+.produtosCategoria {
+    padding: 10px;
+}
+
+
+.itemPedido {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 8px;
+    border-bottom: 1px solid #ddd;
+    font-size: 19px;
+}
+
+
+.itemPedido:last-child {
+    border-bottom: none;
+}
+
+
+.itemPedido input {
+    width: 80px;
+    text-align: center;
+}
+
+
+/* ============================= */
+/* TOTAL */
+/* ============================= */
+
+.total {
+    background: white;
+    padding: 18px;
+    margin: 20px 0;
+    border-radius: 12px;
+    font-size: 26px;
+    font-weight: bold;
+    text-align: center;
+}
+
+
+/* ============================= */
+/* MENU ENCOMENDAS */
+/* ============================= */
+
+.menuEncomendas button {
+    background: white;
+    text-align: left;
+    font-size: 22px;
+    padding: 22px;
+}
+
+
+/* ============================= */
+/* ABAS */
+/* ============================= */
+
+.abas {
+    display: flex;
+    gap: 10px;
+}
+
+
+.abas button {
+    flex: 1;
+    font-size: 18px;
+    padding: 16px;
+}
+
+
+.abas .abaAtiva {
+    background: #8b5e3c;
+    color: white;
+}
+
+
+/* ============================= */
+/* CARTÕES DAS ENCOMENDAS */
+/* ============================= */
+
+.encomenda {
+    background: white;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    border-left: 5px solid #8b5e3c;
+}
+
+
+.cabecalhoEncomenda {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 19px;
+}
+
+
+.produtosEncomenda {
+    margin-top: 8px;
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+
+.valorEncomenda {
+    display: block;
+    margin-top: 8px;
+    font-size: 18px;
+}
+
+
+.acoesEncomenda {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+
+.acoesEncomenda button {
+    margin: 0;
+    padding: 10px;
+    font-size: 16px;
+}
+
+
+/* ============================= */
+/* PRODUÇÃO */
+/* ============================= */
+
+.linhaTotalProduto {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 14px 18px;
+    margin-bottom: 5px;
+    border-radius: 8px;
+    font-size: 19px;
+}
+
+
+.linhaTotalProduto strong {
+    font-size: 22px;
+}
+
+
+/* ============================= */
+/* PRODUTOS */
+/* ============================= */
+
+section {
+    margin-bottom: 25px;
+}
+
+
+section > h3 {
+    background: #8b5e3c;
+    color: white;
+    padding: 14px;
+    border-radius: 10px;
+}
+
+
+.produto {
+    background: white;
+    padding: 17px;
+    margin-bottom: 7px;
+    border-radius: 9px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 19px;
+}
+
+
+.semEncomendas {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+
+/* ============================= */
+/* TABLET */
+/* ============================= */
+
+@media (min-width: 700px) {
+
+    main {
+        max-width: 850px;
+    }
+
+
+    header h1 {
+        font-size: 42px;
+    }
+
+
+    .encomenda {
+        padding: 12px 16px;
+    }
+
+}
+/* ========================================
+   ADMINISTRAÇÃO
+======================================== */
+
+.botaoAdmin {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+
+    width: auto;
+
+    padding: 10px 15px;
+
+    margin: 0;
+
+    font-size: 16px;
+
+    border-radius: 10px;
+
+    z-index: 1000;
+}
+
+
+#administracao {
+    text-align: center;
+}
+
+
+#pinAdmin {
+    width: 100%;
+    max-width: 300px;
+
+    padding: 15px;
+
+    font-size: 24px;
+
+    text-align: center;
+
+    border-radius: 10px;
+
+    border: 1px solid #ccc;
+
+    margin-bottom: 15px;
+}
+
+
+#areaAdmin p {
+    background: white;
+
+    padding: 18px;
+
+    border-radius: 10px;
+
+    font-size: 20px;
+
+    text-align: left;
+}
+
+
+#erroPin {
+    color: #b00020;
+
+    font-weight: bold;
+}
+/* ========================================
+   🥖 PADARIA DE ODRINHAS
+   VISUAL ARTESANAL + MODERNO
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    background: #efe1cd;
+    color: #4b3425;
+}
+
+
+/* ========================================
+   CABEÇALHO
+======================================== */
+
+header {
+    background: #8a5638;
+    color: #fff8ec;
+    text-align: center;
+    padding: 30px 20px 26px;
+
+    border-bottom: 6px solid #d39a61;
+
+    position: relative;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+header p {
+    margin: 8px 0 0;
+    font-size: 16px;
+    color: #f4dfc5;
+}
+
+
+/* ========================================
+   PÁGINAS
+======================================== */
+
+main {
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 20px;
+}
+
+main h2 {
+    color: #75452d;
+    font-size: 27px;
+    margin-top: 0;
+    margin-bottom: 22px;
+}
+
+
+/* ========================================
+   BOTÕES DO MENU PRINCIPAL
+======================================== */
+
+main > button {
+    background: #fff1dc;
+    color: #6f432c;
+
+    border: 2px solid #c98d5d;
+    border-radius: 18px;
+
+    padding: 22px 20px;
+    margin-bottom: 14px;
+
+    font-size: 21px;
+    font-weight: 700;
+
+    box-shadow: 0 4px 0 #c98d5d;
+
+    text-align: left;
+}
+
+main > button:hover {
+    background: #e7b47f;
+    color: #fff8ec;
+
+    border-color: #b87949;
+    box-shadow: 0 4px 0 #a9683e;
+}
+
+main > button:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+
+
+/* ========================================
+   TODOS OS OUTROS BOTÕES
+======================================== */
+
+button {
+    background: #a96742;
+    color: #fff8ec;
+
+    border: none;
+    border-radius: 12px;
+
+    padding: 15px 20px;
+
+    font-size: 18px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    margin-bottom: 12px;
+}
+
+button:hover {
+    background: #874e31;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+
+/* ========================================
+   PRODUTOS
+======================================== */
+
+.produtos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 17px;
+}
+
+.produto {
+    background: #fff1dc;
+
+    border: 2px solid #d4a06f;
+    border-radius: 18px;
+
+    padding: 21px;
+
+    box-shadow: 0 4px 10px rgba(87, 54, 33, 0.12);
+}
+
+.produto h3 {
+    margin: 0 0 8px;
+
+    color: #70442d;
+    font-size: 21px;
+}
+
+.produto p {
+    margin: 0 0 15px;
+
+    color: #896b54;
+}
+
+.produto strong {
+    display: block;
+
+    margin-bottom: 15px;
+
+    color: #a45f37;
+    font-size: 21px;
+}
+
+
+/* ========================================
+   ENCOMENDAS
+======================================== */
+
+.encomenda {
+    background: #fff1dc;
+
+    border: 2px solid #d4a06f;
+    border-radius: 13px;
+
+    padding: 13px 16px;
+    margin-bottom: 9px;
+
+    box-shadow: 0 3px 8px rgba(87, 54, 33, 0.09);
+}
+
+.cabecalhoEncomenda {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 10px;
+}
+
+.cabecalhoEncomenda strong {
+    font-size: 19px;
+    color: #70442d;
+}
+
+.cabecalhoEncomenda span {
+    font-size: 15px;
+    color: #896b54;
+}
+
+.produtosEncomenda {
+    margin-top: 7px;
+
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.valorEncomenda {
+    display: block;
+
+    margin-top: 7px;
+
+    color: #a45f37;
+    font-size: 17px;
+}
+
+.acoesEncomenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+
+    margin-top: 10px;
+}
+
+.acoesEncomenda button {
+    width: auto;
+
+    padding: 8px 12px;
+    margin: 0;
+
+    font-size: 14px;
+}
+
+
+/* ========================================
+   ABAS
+======================================== */
+
+.abas {
+    display: flex;
+    gap: 9px;
+
+    margin-bottom: 18px;
+}
+
+.abas button {
+    flex: 1;
+
+    margin: 0;
+
+    padding: 14px 10px;
+
+    background: #d8b083;
+    color: #633e29;
+
+    border: 2px solid #bd8758;
+}
+
+.abas button.abaAtiva {
+    background: #814f32;
+    color: #fff8ec;
+
+    border-color: #814f32;
+}
+
+
+/* ========================================
+   PRODUÇÃO
+======================================== */
+
+.linhaTotalProduto {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    background: #fff1dc;
+
+    border: 2px solid #d4a06f;
+    border-radius: 12px;
+
+    padding: 15px 18px;
+    margin-bottom: 8px;
+
+    font-size: 17px;
+}
+
+.linhaTotalProduto strong {
+    font-size: 22px;
+    color: #a45f37;
+}
+
+
+/* ========================================
+   ADMINISTRAÇÃO
+======================================== */
+
+#areaAdminBloqueada,
+#areaAdmin {
+    background: #fff1dc;
+
+    border: 2px solid #d4a06f;
+    border-radius: 17px;
+
+    padding: 25px;
+
+    box-shadow: 0 4px 10px rgba(87, 54, 33, 0.10);
+}
+
+#areaAdmin p {
+    background: #ead3b7;
+
+    padding: 16px;
+
+    border-radius: 10px;
+
+    font-size: 18px;
+}
+
+
+/* ========================================
+   CAMPOS
+======================================== */
+
+input,
+textarea,
+select {
+    width: 100%;
+
+    padding: 14px;
+
+    background: #fff8ed;
+
+    color: #4b3425;
+
+    border: 2px solid #d0a276;
+    border-radius: 11px;
+
+    font-size: 17px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+
+    border-color: #a45f37;
+
+    background: #ffffff;
+}
+
+
+/* ========================================
+   🔒 ADMINISTRAÇÃO
+======================================== */
+
+.botaoAdmin {
+    position: fixed;
+
+    top: 12px;
+    right: 12px;
+
+    width: auto;
+
+    padding: 9px 13px;
+    margin: 0;
+
+    font-size: 14px;
+
+    background: #fff1dc;
+    color: #70442d;
+
+    border: 2px solid #d4a06f;
+
+    z-index: 1000;
+}
+
+
+/* ========================================
+   ELEMENTOS ESCONDIDOS
+======================================== */
+
+.escondida {
+    display: none !important;
+}
+
+
+/* ========================================
+   📱 TABLET
+======================================== */
+
+@media (max-width: 700px) {
+
+    header {
+        padding: 26px 15px;
+    }
+
+    header h1 {
+        font-size: 26px;
+        padding-right: 50px;
+    }
+
+    main {
+        margin: 15px auto;
+        padding: 15px;
+    }
+
+    main h2 {
+        font-size: 24px;
+    }
+
+    .produtos {
+        grid-template-columns: 1fr;
+    }
+
+    .cabecalhoEncomenda {
+        align-items: flex-start;
+    }
+
+    .acoesEncomenda button {
+        flex: 1;
+        min-width: 85px;
+    }
+
+    .abas button {
+        font-size: 15px;
+    }
+}
+/* ========================================
+   LETRAS MAIS LEVES
+======================================== */
+
+body {
+    font-weight: 400;
+}
+
+header h1 {
+    font-weight: 600;
+}
+
+header p {
+    font-weight: 400;
+}
+
+main h2 {
+    font-weight: 600;
+}
+
+button {
+    font-weight: 500;
+}
+
+main > button {
+    font-weight: 500;
+}
+
+.produto h3 {
+    font-weight: 500;
+}
+
+.produto strong {
+    font-weight: 500;
+}
+
+.cabecalhoEncomenda strong {
+    font-weight: 600;
+}
+
+.valorEncomenda {
+    font-weight: 500;
+}
+
+.linhaTotalProduto strong {
+    font-weight: 500;
+}
+
+.abas button {
+    font-weight: 500;
+}
+
+input,
+textarea,
+select {
+    font-weight: 400;
+}
+/* ========================================
+   TÍTULOS DOS DEPARTAMENTOS
+======================================== */
+
+main h2 {
+    color: #3b281d;
+    font-weight: 600;
+}
+
+main h3 {
+    color: #3b281d;
+    font-weight: 600;
+}
+
+/* Títulos das secções de encomendas */
+.subPagina h2 {
+    color: #3b281d;
+    font-weight: 600;
+}
+
+/* Títulos de Pães, Bolos, Produção, etc. */
+.subPagina h3 {
+    color: #3b281d;
+    font-weight: 600;
+}
