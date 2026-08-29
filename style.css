@@ -956,3 +956,15 @@ main h3 {
     color: #3b281d;
     font-weight: 600;
 }
+/* CORREÇÃO DOS BOTÕES - TEXTO SEMPRE VISÍVEL */
+
+button {
+    color: #3f2b1f !important;
+    background-color: #fff0d9 !important;
+    -webkit-text-fill-color: #3f2b1f !important;
+}
+
+button:hover {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
